@@ -5,7 +5,7 @@ A small responsive form and one create endpoint for inventory items. The browser
 ## Requirements and setup
 
 - Node.js 20 or newer
-- A local MySQL server (MySQL Workbench is optional for running the SQL examples)
+- A local MySQL server. MySQL Workbench or the MySQL command-line client can run the schema script.
 
 Clone the repository and enter its folder:
 
@@ -17,8 +17,10 @@ cd woolpack
 Then run these steps from the project folder:
 
 1. Install dependencies with `npm install`.
-2. In PowerShell, apply the table definition with `Get-Content -Raw sql/schema.sql | mysql -u root -p`.
-3. Copy `.env.example` to `.env` and set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` to your local MySQL settings. The example values are placeholders; keep `.env` private.
+2. Apply `sql/schema.sql` to your local MySQL server using either method:
+   - **MySQL Workbench:** connect to your local server, open `sql/schema.sql` from this project (`File > Open SQL Script...`), then execute the script with the lightning-bolt button.
+   - **PowerShell with the MySQL CLI installed:** from the project folder, run `Get-Content -Raw .\sql\schema.sql | mysql -u root -p`. The `mysql` client must be on `PATH`; `-p` prompts for the password (don’t add a period after it).
+3. Create `.env` by running `Copy-Item .env.example .env`, then set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME` to your local MySQL settings. The example values are placeholders; keep `.env` private.
 4. Start the server with `npm start` and open `http://localhost:3000`.
 5. Run endpoint tests with `npm test`.
 

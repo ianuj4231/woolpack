@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>Create inventory item</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="card" aria-labelledby="page-title">
+        <p class="eyebrow">Inventory</p>
+        <h1 id="page-title">Add an item</h1>
+        <p class="intro">Enter an item name and the number of units on hand.</p>
+
+        <form id="item-form" novalidate>
+          <label for="name">Item name</label>
+          <input id="name" name="name" type="text" maxlength="255" autocomplete="off" required>
+
+          <label for="quantity">Quantity</label>
+          <input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required>
+
+          <button id="submit-button" type="submit">Create item</button>
+          <p id="form-message" class="message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

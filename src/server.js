@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { createApp } from './app.js';
-import { pool } from './database.js';
+import { initializeDatabase, pool } from './database.js';
 import { ItemRepository } from './repositories/ItemRepository.js';
 import { ItemService } from './services/ItemService.js';
 
@@ -10,7 +10,7 @@ const itemService = new ItemService(itemRepository);
 const app = createApp({ itemService });
 
 try {
-  await pool.query('SELECT 1');
+  await initializeDatabase();
   app.listen(port, () => {
     console.log(`Inventory app listening at http://localhost:${port}`);
   });

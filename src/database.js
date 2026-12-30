@@ -17,3 +17,29 @@ export const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
 });
+
+export async function initializeDatabase() {
+  const databaseName = process.env.DB_NAME.replaceAll('`', '``');
+  const adminConnection = await mysql.createConnection({
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT || 3306),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD || '',
+  });
+
+  try {
+    await adminConnection.query(`CREATE DATABASE IF NOT EXISTS \`${databaseName}\``);
+  } finally {
+    await adminConnection.end();
+  }
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS items (
+      item_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+      item_name VARCHAR(255) NOT NULL,
+      quantity INT UNSIGNED NOT NULL,
+      PRIMARY KEY (item_id),
+      CONSTRAINT chk_items_quantity_positive CHECK (quantity > 0)
+    )
+  `);
+}

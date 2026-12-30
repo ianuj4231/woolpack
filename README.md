@@ -5,7 +5,7 @@ A small responsive form and one create endpoint for inventory items. The browser
 ## Requirements and setup
 
 - Node.js 20 or newer
-- A local MySQL server
+- A local MySQL server (MySQL Workbench is optional for running the SQL examples)
 
 From this folder:
 

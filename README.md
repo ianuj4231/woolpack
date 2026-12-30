@@ -7,7 +7,14 @@ A small responsive form and one create endpoint for inventory items. The browser
 - Node.js 20 or newer
 - A local MySQL server (MySQL Workbench is optional for running the SQL examples)
 
-From this folder:
+Clone the repository and enter its folder:
+
+```powershell
+git clone https://github.com/ianuj4231/woolpack.git
+cd woolpack
+```
+
+Then run these steps from the project folder:
 
 1. Install dependencies with `npm install`.
 2. In PowerShell, apply the table definition with `Get-Content -Raw sql/schema.sql | mysql -u root -p`.
